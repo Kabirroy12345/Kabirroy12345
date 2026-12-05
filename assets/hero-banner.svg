@@ -1,0 +1,215 @@
+<svg width="1200" height="310" viewBox="0 0 1200 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="50%" stop-color="#0B1124"/>
+      <stop offset="100%" stop-color="#070D1F"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#34D399;#38BDF8" dur="7s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#A78BFA">
+        <animate attributeName="stop-color" values="#A78BFA;#34D399;#38BDF8;#A78BFA" dur="7s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#34D399">
+        <animate attributeName="stop-color" values="#34D399;#38BDF8;#A78BFA;#34D399" dur="7s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="waveArea" x1="0" y1="120" x2="0" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="waveArea2" x1="0" y1="150" x2="0" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="scanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="borderGlow" x1="0" y1="0" x2="1200" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.7"/>
+    </linearGradient>
+
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="techGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1196" height="306" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 800; letter-spacing: 5px; }
+    .subtitle { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 600; letter-spacing: 2.5px; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+    .pill-text { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11.5px; font-weight: 600; }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    @keyframes scanMove {
+      0% { transform: translateX(-300px); }
+      100% { transform: translateX(1300px); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes barWave1 { 0%,100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    @keyframes barWave2 { 0%,100% { transform: scaleY(0.95); } 50% { transform: scaleY(0.35); } }
+    @keyframes barWave3 { 0%,100% { transform: scaleY(0.60); } 50% { transform: scaleY(0.95); } }
+
+    .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .scan-beam { animation: scanMove 6.5s linear infinite; }
+    .float-node { animation: floatSlow 4.5s ease-in-out infinite; }
+    .dash-line { stroke-dasharray: 8 6; animation: dashFlow 4s linear infinite; }
+    .cursor { animation: blinkCursor 1s step-end infinite; }
+    .b1 { transform-origin: bottom; transform-box: fill-box; animation: barWave1 2.2s ease-in-out infinite; }
+    .b2 { transform-origin: bottom; transform-box: fill-box; animation: barWave2 2.6s ease-in-out infinite; }
+    .b3 { transform-origin: bottom; transform-box: fill-box; animation: barWave3 1.9s ease-in-out infinite; }
+  </style>
+
+  <!-- Main Canvas -->
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="310" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="310" fill="url(#techGrid)"/>
+
+    <!-- Ambient Radial Glows -->
+    <circle cx="210" cy="60" r="190" fill="#38BDF8" fill-opacity="0.08"/>
+    <circle cx="990" cy="250" r="220" fill="#8B5CF6" fill-opacity="0.10"/>
+    <circle cx="600" cy="150" r="240" fill="#10B981" fill-opacity="0.04"/>
+
+    <!-- Horizontal Scanning Light -->
+    <rect class="scan-beam" x="0" y="0" width="220" height="310" fill="url(#scanLine)" opacity="0.18"/>
+
+    <!-- Background Live Time-Series Telemetry Curves -->
+    <path d="M 0 250 C 120 220, 180 265, 300 225 C 420 185, 510 245, 630 198 C 750 150, 860 220, 990 172 C 1080 140, 1140 165, 1200 148 L 1200 310 L 0 310 Z" fill="url(#waveArea)">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M 0 250 C 120 220, 180 265, 300 225 C 420 185, 510 245, 630 198 C 750 150, 860 220, 990 172 C 1080 140, 1140 165, 1200 148 L 1200 310 L 0 310 Z;
+                M 0 240 C 120 260, 190 215, 300 242 C 420 268, 520 195, 630 218 C 750 240, 860 165, 990 196 C 1080 215, 1140 145, 1200 164 L 1200 310 L 0 310 Z;
+                M 0 250 C 120 220, 180 265, 300 225 C 420 185, 510 245, 630 198 C 750 150, 860 220, 990 172 C 1080 140, 1140 165, 1200 148 L 1200 310 L 0 310 Z"/>
+    </path>
+
+    <path d="M 0 265 C 140 245, 240 278, 380 238 C 520 198, 610 260, 760 215 C 900 175, 1020 230, 1200 182 L 1200 310 L 0 310 Z" fill="url(#waveArea2)">
+      <animate attributeName="d" dur="10s" repeatCount="indefinite"
+        values="M 0 265 C 140 245, 240 278, 380 238 C 520 198, 610 260, 760 215 C 900 175, 1020 230, 1200 182 L 1200 310 L 0 310 Z;
+                M 0 252 C 140 275, 240 230, 380 258 C 520 280, 610 215, 760 240 C 900 260, 1020 188, 1200 205 L 1200 310 L 0 310 Z;
+                M 0 265 C 140 245, 240 278, 380 238 C 520 198, 610 260, 760 215 C 900 175, 1020 230, 1200 182 L 1200 310 L 0 310 Z"/>
+    </path>
+
+    <!-- Crisp Animated Trend Line -->
+    <path id="trendPath" d="M 0 250 C 120 220, 180 265, 300 225 C 420 185, 510 245, 630 198 C 750 150, 860 220, 990 172 C 1080 140, 1140 165, 1200 148"
+      stroke="#38BDF8" stroke-width="2" stroke-opacity="0.7" fill="none" class="dash-line"/>
+
+    <!-- Traveling Data Pulse Dot along Trend Line -->
+    <circle r="4.5" fill="#00F0FF" filter="url(#neonGlow)">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M 0 250 C 120 220, 180 265, 300 225 C 420 185, 510 245, 630 198 C 750 150, 860 220, 990 172 C 1080 140, 1140 165, 1200 148"/>
+    </circle>
+
+    <!-- Left Decorative Mini Equalizer / Telemetry Bars -->
+    <g transform="translate(36, 112)" opacity="0.85">
+      <rect x="0" y="0" width="128" height="92" rx="10" fill="#0F172A" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>
+      <text x="12" y="19" fill="#94A3B8" class="mono" font-size="9.5">MODEL SIGNAL</text>
+      <circle cx="112" cy="15" r="3.5" fill="#10B981" class="pulse-dot"/>
+      <rect x="14" y="34" width="10" height="44" rx="2" fill="#38BDF8" class="b1"/>
+      <rect x="30" y="34" width="10" height="44" rx="2" fill="#60A5FA" class="b2"/>
+      <rect x="46" y="34" width="10" height="44" rx="2" fill="#818CF8" class="b3"/>
+      <rect x="62" y="34" width="10" height="44" rx="2" fill="#A78BFA" class="b1"/>
+      <rect x="78" y="34" width="10" height="44" rx="2" fill="#34D399" class="b2"/>
+      <rect x="94" y="34" width="10" height="44" rx="2" fill="#00F0FF" class="b3"/>
+      <rect x="110" y="34" width="6" height="44" rx="2" fill="#F59E0B" class="b1"/>
+    </g>
+
+    <!-- Right Decorative Mini Neural / Star-Schema Node Constellation -->
+    <g transform="translate(1032, 108)" opacity="0.9">
+      <rect x="0" y="0" width="132" height="96" rx="10" fill="#0F172A" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>
+      <text x="12" y="19" fill="#94A3B8" class="mono" font-size="9.5">STAR SCHEMA</text>
+      <line x1="66" y1="58" x2="26" y2="38" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.65"/>
+      <line x1="66" y1="58" x2="106" y2="38" stroke="#A78BFA" stroke-width="1.2" stroke-opacity="0.65"/>
+      <line x1="66" y1="58" x2="26" y2="78" stroke="#34D399" stroke-width="1.2" stroke-opacity="0.65"/>
+      <line x1="66" y1="58" x2="106" y2="78" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.65"/>
+      <line x1="66" y1="58" x2="66" y2="32" stroke="#00F0FF" stroke-width="1.2" stroke-opacity="0.65"/>
+      <!-- Fact center -->
+      <circle cx="66" cy="58" r="9" fill="#0EA5E9" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.8">
+        <animate attributeName="r" values="8.5;10.5;8.5" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="66" cy="58" r="3.5" fill="#00F0FF"/>
+      <!-- 5 Dim satellites -->
+      <circle cx="26" cy="38" r="4.5" fill="#38BDF8"/>
+      <circle cx="106" cy="38" r="4.5" fill="#A78BFA"/>
+      <circle cx="26" cy="78" r="4.5" fill="#34D399"/>
+      <circle cx="106" cy="78" r="4.5" fill="#F59E0B"/>
+      <circle cx="66" cy="32" r="4.5" fill="#00F0FF"/>
+    </g>
+
+    <!-- Top Status Bar -->
+    <g transform="translate(36, 24)">
+      <rect x="0" y="0" width="238" height="26" rx="13" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="15" cy="13" r="4.2" fill="#10B981" class="pulse-dot"/>
+      <text x="27" y="17" fill="#E2E8F0" class="mono" font-size="11">ANALYTICS ENGINE • ONLINE</text>
+    </g>
+
+    <g transform="translate(954, 24)">
+      <rect x="0" y="0" width="210" height="26" rx="13" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="15" y="17" fill="#94A3B8" class="mono" font-size="11">LOC: <tspan fill="#38BDF8">NEW DELHI / BHOPAL</tspan></text>
+    </g>
+
+    <!-- Center Hero Typography -->
+    <g text-anchor="middle">
+      <text x="600" y="124" font-size="60" fill="url(#titleGrad)" class="title" filter="url(#neonGlow)">KABIR ROY</text>
+      <text x="600" y="159" font-size="16" fill="#E2E8F0" class="subtitle">DATA ANALYST  •  DATA SCIENTIST  •  BI &amp; ML SYSTEMS</text>
+      <text x="600" y="186" font-size="12.5" fill="#94A3B8" class="mono">
+        $ pipeline --mode=production "Raw Data → Kimball Star Schema → Explainable ML → Executive BI"<tspan fill="#00F0FF" class="cursor">_</tspan>
+      </text>
+    </g>
+
+    <!-- Animated Metric / Credential Pills -->
+    <g transform="translate(186, 224)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="194" height="32" rx="16" fill="#0F172A" fill-opacity="0.9" stroke="#38BDF8" stroke-opacity="0.55"/>
+      <text x="97" y="20" text-anchor="middle" fill="#E2E8F0" class="pill-text">🎓 VIT BHOPAL • <tspan fill="#38BDF8">9.40 CGPA</tspan></text>
+
+      <!-- Pill 2 -->
+      <rect x="208" y="0" width="186" height="32" rx="16" fill="#0F172A" fill-opacity="0.9" stroke="#A78BFA" stroke-opacity="0.55"/>
+      <text x="301" y="20" text-anchor="middle" fill="#E2E8F0" class="pill-text">🏛️ EX-INTERN • <tspan fill="#A78BFA">DRDO</tspan></text>
+
+      <!-- Pill 3 -->
+      <rect x="408" y="0" width="196" height="32" rx="16" fill="#0F172A" fill-opacity="0.9" stroke="#34D399" stroke-opacity="0.55"/>
+      <text x="506" y="20" text-anchor="middle" fill="#E2E8F0" class="pill-text">☁️ <tspan fill="#34D399">AWS CCP</tspan> • GOOGLE BI</text>
+
+      <!-- Pill 4 -->
+      <rect x="618" y="0" width="210" height="32" rx="16" fill="#0F172A" fill-opacity="0.9" stroke="#F59E0B" stroke-opacity="0.55"/>
+      <text x="723" y="20" text-anchor="middle" fill="#E2E8F0" class="pill-text">🏆 TOP 10 / <tspan fill="#F59E0B">750+ TEAMS</tspan></text>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Neon Border -->
+  <rect x="1.5" y="1.5" width="1197" height="307" rx="18" stroke="url(#borderGlow)" stroke-width="2" fill="none"/>
+</svg>

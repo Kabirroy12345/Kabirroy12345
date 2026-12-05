@@ -1,0 +1,66 @@
+<svg width="1200" height="140" viewBox="0 0 1200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="100%" stop-color="#0B1124"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.22"/>
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="1" y="1" width="1198" height="138" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ft-main { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+    .ft-sub { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; letter-spacing: 1.5px; }
+  </style>
+
+  <g clip-path="url(#fClip)">
+    <rect x="0" y="0" width="1200" height="140" fill="url(#fBg)"/>
+
+    <!-- Animated Sine Wave Layer 1 -->
+    <path fill="url(#w1)">
+      <animate attributeName="d" dur="7s" repeatCount="indefinite"
+        values="M 0 75 Q 150 35, 300 75 T 600 75 T 900 75 T 1200 75 L 1200 140 L 0 140 Z;
+                M 0 75 Q 150 110, 300 75 T 600 75 T 900 75 T 1200 75 L 1200 140 L 0 140 Z;
+                M 0 75 Q 150 35, 300 75 T 600 75 T 900 75 T 1200 75 L 1200 140 L 0 140 Z"/>
+    </path>
+
+    <!-- Animated Sine Wave Layer 2 -->
+    <path fill="url(#w2)">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite"
+        values="M 0 92 Q 200 120, 400 84 T 800 88 T 1200 80 L 1200 140 L 0 140 Z;
+                M 0 80 Q 200 45, 400 92 T 800 78 T 1200 96 L 1200 140 L 0 140 Z;
+                M 0 92 Q 200 120, 400 84 T 800 88 T 1200 80 L 1200 140 L 0 140 Z"/>
+    </path>
+
+    <!-- Floating Glowing Data Particles -->
+    <circle cx="160" cy="36" r="2.5" fill="#38BDF8" opacity="0.8">
+      <animate attributeName="cy" values="42;24;42" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="420" cy="28" r="2" fill="#A78BFA" opacity="0.8">
+      <animate attributeName="cy" values="26;46;26" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="780" cy="34" r="2.5" fill="#34D399" opacity="0.8">
+      <animate attributeName="cy" values="38;20;38" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1040" cy="32" r="2" fill="#FBBF24" opacity="0.8">
+      <animate attributeName="cy" values="28;48;28" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Footer Typography -->
+    <text x="600" y="64" text-anchor="middle" fill="#F8FAFC" class="ft-main">“In God we trust; all others must bring clean schemas, SHAP values, and validated metrics.”</text>
+    <text x="600" y="96" text-anchor="middle" fill="#94A3B8" class="ft-sub">KABIR ROY  •  DATA ANALYST &amp; DATA SCIENTIST  •  OPEN TO 2026–2027 DATA &amp; ML ROLES</text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="138" rx="16" stroke="#1E293B" stroke-width="1.5" fill="none"/>
+</svg>

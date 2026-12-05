@@ -1,0 +1,167 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070C1B"/>
+      <stop offset="100%" stop-color="#0B1325"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.38"/>
+    </linearGradient>
+    <filter id="radGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .hdr { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; }
+    .sk { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; }
+    .pct { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    .rad-lbl { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 10px; font-weight: 600; }
+
+    @keyframes pulsePoly {
+      0%, 100% { fill-opacity: 0.75; stroke-opacity: 1; }
+      50% { fill-opacity: 1; stroke-opacity: 0.7; }
+    }
+    .radar-poly { animation: pulsePoly 3.2s ease-in-out infinite; }
+  </style>
+
+  <!-- LEFT PANEL: Animated Skill Proficiency Meters -->
+  <rect x="1" y="1" width="738" height="318" rx="16" fill="url(#panelBg)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="26" y="34" fill="#38BDF8" class="hdr">🧠 DATA SCIENCE &amp; ANALYTICS COMPETENCY MATRIX</text>
+  <line x1="26" y1="46" x2="714" y2="46" stroke="#1E293B"/>
+
+  <!-- Bar 1: Python / Pandas / NumPy / EDA -->
+  <g transform="translate(26, 66)">
+    <text x="0" y="14" fill="#F8FAFC" class="sk">Python • Pandas • NumPy • Exploratory Data Analysis</text>
+    <text x="688" y="14" text-anchor="end" fill="#38BDF8" class="pct">95%</text>
+    <rect x="0" y="23" width="688" height="10" rx="5" fill="#1E293B"/>
+    <rect x="0" y="23" width="653" height="10" rx="5" fill="url(#gCyan)">
+      <animate attributeName="width" values="0;653" dur="1.4s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Bar 2: Machine Learning & Explainability -->
+  <g transform="translate(26, 108)">
+    <text x="0" y="14" fill="#F8FAFC" class="sk">XGBoost • LightGBM • Scikit-learn • Stacking Ensembles • SHAP</text>
+    <text x="688" y="14" text-anchor="end" fill="#A78BFA" class="pct">93%</text>
+    <rect x="0" y="23" width="688" height="10" rx="5" fill="#1E293B"/>
+    <rect x="0" y="23" width="640" height="10" rx="5" fill="url(#gViolet)">
+      <animate attributeName="width" values="0;640" dur="1.6s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Bar 3: SQL / Kimball Star Schema / ETL -->
+  <g transform="translate(26, 150)">
+    <text x="0" y="14" fill="#F8FAFC" class="sk">SQL • MySQL • ETL Pipelines • Kimball Star Schema Modeling</text>
+    <text x="688" y="14" text-anchor="end" fill="#34D399" class="pct">92%</text>
+    <rect x="0" y="23" width="688" height="10" rx="5" fill="#1E293B"/>
+    <rect x="0" y="23" width="633" height="10" rx="5" fill="url(#gEmerald)">
+      <animate attributeName="width" values="0;633" dur="1.8s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Bar 4: Power BI / DAX / KPI & Pareto BI -->
+  <g transform="translate(26, 192)">
+    <text x="0" y="14" fill="#F8FAFC" class="sk">Power BI • Custom DAX • OEE / MTBF / Pareto &amp; Executive BI</text>
+    <text x="688" y="14" text-anchor="end" fill="#FBBF24" class="pct">91%</text>
+    <rect x="0" y="23" width="688" height="10" rx="5" fill="#1E293B"/>
+    <rect x="0" y="23" width="626" height="10" rx="5" fill="url(#gAmber)">
+      <animate attributeName="width" values="0;626" dur="2.0s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Bar 5: Visualization & Statistical Storytelling -->
+  <g transform="translate(26, 234)">
+    <text x="0" y="14" fill="#F8FAFC" class="sk">Matplotlib • Seaborn • Excel Analytics • Hypothesis &amp; Fairness Audits</text>
+    <text x="688" y="14" text-anchor="end" fill="#38BDF8" class="pct">90%</text>
+    <rect x="0" y="23" width="688" height="10" rx="5" fill="#1E293B"/>
+    <rect x="0" y="23" width="619" height="10" rx="5" fill="url(#gCyan)">
+      <animate attributeName="width" values="0;619" dur="2.2s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Bar 6: Cloud & Production Systems -->
+  <g transform="translate(26, 276)">
+    <text x="0" y="14" fill="#F8FAFC" class="sk">AWS Cloud Practitioner • Docker • Git/GitHub • REST APIs • C++</text>
+    <text x="688" y="14" text-anchor="end" fill="#34D399" class="pct">87%</text>
+    <rect x="0" y="23" width="688" height="10" rx="5" fill="#1E293B"/>
+    <rect x="0" y="23" width="598" height="10" rx="5" fill="url(#gEmerald)">
+      <animate attributeName="width" values="0;598" dur="2.4s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- RIGHT PANEL: Animated Hexagonal Data Scientist Radar -->
+  <g transform="translate(756, 0)">
+    <rect x="1" y="1" width="443" height="318" rx="16" fill="url(#panelBg)" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="24" y="34" fill="#A78BFA" class="hdr">📡 CAPABILITY RADAR PROFILE</text>
+    <line x1="24" y1="46" x2="418" y2="46" stroke="#1E293B"/>
+
+    <!-- Center (222, 182), Radius 96 -->
+    <g transform="translate(222, 184)">
+      <!-- Concentric Hexagons -->
+      <polygon points="0,-96 83,-48 83,48 0,96 -83,48 -83,-48" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+      <polygon points="0,-72 62,-36 62,36 0,72 -62,36 -62,-36" fill="none" stroke="#1E293B" stroke-width="1"/>
+      <polygon points="0,-48 41.5,-24 41.5,24 0,48 -41.5,24 -41.5,-24" fill="none" stroke="#1E293B" stroke-width="1"/>
+      <polygon points="0,-24 20.8,-12 20.8,12 0,24 -20.8,12 -20.8,-12" fill="none" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Axes -->
+      <line x1="0" y1="-96" x2="0" y2="96" stroke="#1E293B" stroke-width="1"/>
+      <line x1="83" y1="-48" x2="-83" y2="48" stroke="#1E293B" stroke-width="1"/>
+      <line x1="83" y1="48" x2="-83" y2="-48" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Skill Polygon:
+           Top (Python/EDA 95%): (0, -91)
+           Top-Right (ML/XAI 93%): (77, -44.6)
+           Bottom-Right (SQL/ETL 92%): (76, 44)
+           Bottom (Power BI/DAX 91%): (0, 87)
+           Bottom-Left (Stats/Audit 90%): (-75, 43)
+           Top-Left (Cloud/Ops 87%): (-72, -41.7)
+      -->
+      <polygon points="0,-91 77,-44.6 76,44 0,87 -75,43 -72,-41.7"
+        fill="url(#radarFill)" stroke="#38BDF8" stroke-width="2.2" class="radar-poly" filter="url(#radGlow)">
+        <animate attributeName="points" dur="1.8s" fill="freeze"
+          from="0,0 0,0 0,0 0,0 0,0 0,0"
+          to="0,-91 77,-44.6 76,44 0,87 -75,43 -72,-41.7"/>
+      </polygon>
+
+      <!-- Glowing Vertices -->
+      <circle cx="0" cy="-91" r="4.2" fill="#38BDF8" filter="url(#radGlow)"/>
+      <circle cx="77" cy="-44.6" r="4.2" fill="#A78BFA" filter="url(#radGlow)"/>
+      <circle cx="76" cy="44" r="4.2" fill="#34D399" filter="url(#radGlow)"/>
+      <circle cx="0" cy="87" r="4.2" fill="#FBBF24" filter="url(#radGlow)"/>
+      <circle cx="-75" cy="43" r="4.2" fill="#38BDF8" filter="url(#radGlow)"/>
+      <circle cx="-72" cy="-41.7" r="4.2" fill="#34D399" filter="url(#radGlow)"/>
+
+      <!-- Axis Labels -->
+      <text x="0" y="-108" text-anchor="middle" fill="#38BDF8" class="rad-lbl">PYTHON &amp; EDA (95%)</text>
+      <text x="95" y="-50" text-anchor="start" fill="#A78BFA" class="rad-lbl">ML &amp; SHAP</text>
+      <text x="95" y="-37" text-anchor="start" fill="#64748B" class="rad-lbl">(93%)</text>
+      <text x="95" y="48" text-anchor="start" fill="#34D399" class="rad-lbl">SQL &amp; ETL</text>
+      <text x="95" y="61" text-anchor="start" fill="#64748B" class="rad-lbl">(92%)</text>
+      <text x="0" y="114" text-anchor="middle" fill="#FBBF24" class="rad-lbl">POWER BI &amp; DAX (91%)</text>
+      <text x="-95" y="48" text-anchor="end" fill="#38BDF8" class="rad-lbl">STATS &amp; XAI</text>
+      <text x="-95" y="61" text-anchor="end" fill="#64748B" class="rad-lbl">(90%)</text>
+      <text x="-95" y="-50" text-anchor="end" fill="#34D399" class="rad-lbl">AWS &amp; OPS</text>
+      <text x="-95" y="-37" text-anchor="end" fill="#64748B" class="rad-lbl">(87%)</text>
+    </g>
+  </g>
+</svg>

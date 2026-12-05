@@ -1,26 +1,27 @@
 import json
-import random
+from pathlib import Path
 
-aws_progress = random.choice([25, 35, 45, 55, 65])
+badges_dir = Path(".github/badges")
+badges_dir.mkdir(parents=True, exist_ok=True)
 
 aws_badge = {
-  "schemaVersion": 1,
-  "label": "AWS Progress",
-  "message": f"Learning: {aws_progress}%",
-  "color": "blue" if aws_progress < 50 else "green"
+    "schemaVersion": 1,
+    "label": "AWS Cloud Practitioner",
+    "message": "Certified 2026 ✓",
+    "color": "10B981",
 }
 
-with open(".github/badges/aws.json", "w") as f:
-  json.dump(aws_badge, f)
+with open(badges_dir / "aws.json", "w", encoding="utf-8") as f:
+    json.dump(aws_badge, f, indent=2)
 
 contrib_badge = {
-  "schemaVersion": 1,
-  "label": "OSS Activity",
-  "message": "🔥 Daily",
-  "color": "brightgreen"
+    "schemaVersion": 1,
+    "label": "Focus Track",
+    "message": "Data Analytics • ML • Power BI",
+    "color": "0EA5E9",
 }
 
-with open(".github/badges/contributions.json", "w") as f:
-  json.dump(contrib_badge, f)
+with open(badges_dir / "contributions.json", "w", encoding="utf-8") as f:
+    json.dump(contrib_badge, f, indent=2)
 
-print("Badges Updated Successfully 🚀")
+print("Data Science & Certification Badges Updated Successfully")
